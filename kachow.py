@@ -1,39 +1,145 @@
 import json
 import datetime
 
-def fn_cargar_datos(archivo_str):
+def fn_cargar_datos_lst(archivo_str):
+    """Carga una lista desde un archivo JSON.
+
+    Si el archivo esta vacio, no existe o no contiene
+    un JSON valido,devuelve una lista vacía.
+
+    Arg:
+        archivo_str (str): Ruta del archivo JSOn que se va a leer.
+
+    Returns:
+        list: Datos leídos del archivo JSON o una lista vacía si no existe.
+    """
     print("WIP")
 
 
 def fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str):
+    """Guarda los datos de las listas en sus respectivos archivos JSON.
+
+    Args:
+        historial_lst (list): Lista con los registros del historial.
+        piezas_lst (list): Lista con las piezas registradas.
+        ventas_lst (list): Lista con las ventas realizadas.
+        archivo_historial_str (str): Ruta del archivo JSON del historial.
+        archivo_piezas_str (str): Ruta del archivo JSON de las piezas.
+        archivo_ventas_str (str): Ruta del archivo JSON de las ventas.
+    
+    Returns:
+        None
+    """
     print("WIP")
 
 
-def fn_registrar_pieza(piezas_lst):
+def fn_registrar_pieza(piezas_lst, historial_lst):
+    """Registra una nueva pieza en la lista de piezas.
+
+    Solicita los datos necesarios de la pieza y la incorpora
+    a la lista si los datos introducidos son válidos.
+    También registra la acción realizada en el historial.
+    
+    Args:
+        piezas_lst (list): Lista de piezas donde se añadirá la nueva pieza.
+        historial_lst (list): Lista donde se registrará la acción realizada.
+    
+    Returns:
+        None
+    """
     print("WIP")
+    #piezas_dict = {id_pieza, nombre, precio, cantidad}
 
 
 def fn_consultar_piezas(piezas_lst):
+    """Muestra todas las piezas registradas.
+
+    Args:
+        piezas_lst (list): Lista de piezas que se van a consultar.
+
+    Returns:
+        None
+    """
     print("WIP")
 
 
 def fn_buscar_pieza(piezas_lst):
+    """Busca una pieza por su id o parte de su nombre.
+
+    Args:
+        piezas_lst (list): Lista de piezas en la que se realizará la búsqueda.
+
+    Returns:
+        None
+    """
     print("WIP")
 
 
-def fn_modificar_pieza(piezas_lst):
+def fn_modificar_pieza(piezas_lst, historial_lst):
+    """Modifica el precio y la cantidad de una pieza existente.
+
+    Solicita el id de la pieza y permite actualizar
+    únicamente su precio y su cantidad. También
+    registra la modificación en el historial.
+
+    Args:
+        piezas_lst (list): Lista de piezas que contiene la pieza que se modificará.
+        historial_lst (list): Lista donde se registrará la acción realizada.
+
+    Returns:
+        None
+    """
     print("WIP")
 
 
-def fn_registrar_venta(ventas_lst):
+def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
+    """Registra una nueva venta en la lista de ventas.
+
+    Solicita los datos necesarios de la venta y guarda
+    la información correspondiente si los datos son validos.
+    También registra la venta en el historial.
+
+    Args:
+        ventas_lst (list): Lista de ventas donde se añadirá la nueva venta.
+        piezas_lst (list): Lista de piezas para consultar y actualizar el stock.
+        historial_lst (list): Lista donde se registrará la acción realizada.
+
+    Returns:
+        None
+    """
     print("WIP")
+    #ventas_dict = {fecha, cliente, id_pieza, nombre_pieza, cantidad, precio_unidad, total}
 
 
-def fn_exportar_informe(historial_lst):
+def fn_exportar_informe(historial_lst, archivo_informe_str):
+    """Exporta los registros del historial a un archivo TXT.
+
+    Genera un informe TXT con la información de las acciones
+    realizadas y almacenadas en el historial.
+
+    Args:
+        historial_lst (list): Lista con los registros del historial.
+        archivo_informe_str (str): Ruta del archivo TXT donde se guardará el informe.
+
+    Returns:
+        None
+    """
     print("WIP")
 
 
 def fn_menu():
+    """Muestra el menú principal y gestiona las opciones del programa.
+
+    Carga los datos de los archivos JSON al iniciar el programa y permite
+    registrar, consultar, buscar y modificar piezas, registrar ventas
+    y exportar el informe.
+
+    Guarda los datos correspondientes después de realizar operaciones
+    que modifican la información.
+
+    Returns:
+        None
+    """
 
     #Variables de los archivos JSON y TXT
     archivo_historial_str = "historial.json"
@@ -41,10 +147,12 @@ def fn_menu():
     archivo_ventas_str = "ventas.json"
     archivo_informe_str = "informe.txt"
 
-    historial_lst = fn_cargar_datos(archivo_historial_str)
-    piezas_lst = fn_cargar_datos(archivo_piezas_str)
-    ventas_lst = fn_cargar_datos(archivo_ventas_str)
+    #Cargamos los datos guardados en los archivos JSON en sus variables correspondientes
+    historial_lst = fn_cargar_datos_lst(archivo_historial_str)
+    piezas_lst = fn_cargar_datos_lst(archivo_piezas_str)
+    ventas_lst = fn_cargar_datos_lst(archivo_ventas_str)
 
+    #El menú se repite hasta que se seleccione la opción de salir.
     while True:
         print("""
         ==== KACHOW ====
@@ -59,16 +167,18 @@ def fn_menu():
 
         opcion_str = input("Seleccione una opción: ").strip()
 
+        #Intenta convertir la opción intrudicida en un integer
         try:
             opcion_int = int(opcion_str)
 
+        #Si se produce un error de valor: muestra un mensaje y repite el bucle
         except ValueError:
             print("Debes introducir un número.")
             continue
 
         match opcion_int:
             case 1:
-                fn_registrar_pieza(piezas_lst)
+                fn_registrar_pieza(piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
 
             case 2:
@@ -78,11 +188,11 @@ def fn_menu():
                 fn_buscar_pieza(piezas_lst)
 
             case 4:
-                fn_modificar_pieza(piezas_lst)
+                fn_modificar_pieza(piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
 
             case 5:
-                fn_registrar_venta(ventas_lst)
+                fn_registrar_venta(ventas_lst, piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
 
             case 6:
