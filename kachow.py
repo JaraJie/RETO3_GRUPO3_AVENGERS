@@ -33,7 +33,7 @@ def fn_exportar_informe(historial_lst):
     print("WIP")
 
 
-def fn_main():
+def fn_menu():
 
     #Variables de los archivos JSON y TXT
     archivo_historial_str = "historial.json"
@@ -46,7 +46,6 @@ def fn_main():
     ventas_lst = fn_cargar_datos(archivo_ventas_str)
 
     while True:
-
         print("""
         ==== KACHOW ====
         1. Registrar una pieza
@@ -97,3 +96,5 @@ def fn_main():
 
             case _:
                 print("Opción no válida.")
+
+fn_menu()
