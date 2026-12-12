@@ -33,6 +33,40 @@ def fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_st
     print("WIP")
 
 
+def fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int):
+    """Busca una pieza en la lista mediante su id.
+
+    Recorre la lista de piezas y devuelve el diccionario
+    correspondiente a la pieza del id indicado.
+
+    Args:
+        piezas_lst (list): Lista de piezas en la que se realizará la búsqueda.
+        id_pieza_int (int): Identificador de la pieza que se desea encontrar.
+
+    Returns:
+        dict | None: Diccionario de la pieza encontrada o None si no existe.
+    """
+
+
+#Jara: quizás se me olvidó alguna cosa, modificarla si hace falta :)
+def fn_crear_registro_historial(accion_str, id_pieza_int, nombre_pieza_str):
+    """Crea un diccionario con la información de una acción realizada.
+
+    Genera un registro del historial con la fecha y hora actuales,
+    el tipo de acción realizada y los datos de la pieza correspondiente.
+
+    Args:
+        accion_str (str): Descripción de la acción realizada.
+        id_pieza_int (int): Identificador de la pieza relacionada con la acción.
+        nombre_pieza_str (str): Nombre de la pieza relacionada con la acción.
+
+    Returns:
+        dict: Diccionario con los datos del registro del historial.
+    """
+    print("WIP")
+    #historial_dict = {fecha, "acción": "pieza añadida/pieza modificada/venta realizada", id_pieza, nombre_pieza}
+
+
 def fn_registrar_pieza(piezas_lst, historial_lst):
     """Registra una nueva pieza en la lista de piezas.
 
