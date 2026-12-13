@@ -180,8 +180,29 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
     Returns:
         None
     """
-    print("WIP")
+    if len(historial_lst) == 0:
+        print("\nNo hay registros en el historial.")
+        print("Volviendo al menú principal...")
+        return
+    
+    print("\nExportando informe...")
 
+    with open(archivo_informe_str, "w", encoding="utf-8") as x:
+        x.write("INFORME DEL HISTORIAL")
+        x.write("\n========================================\n")
+
+        for registro in historial_lst:
+            x.write("\nFecha: " + str(registro["fecha"]) + "\n")
+            x.write("Acción: " + str(registro["accion"]) + "\n")
+            x.write("ID pieza: " + str(registro["id_pieza"]) + "\n")
+            x.write("Nombre pieza: " + str(registro["nombre_pieza"]) + "\n")
+            x.write("\n----------------------------------------\n")
+
+        x.write("========================================\n")
+        x.write("FIN DEL INFORME\n")
+
+    print("\nInforme exportado correctamente.")
+                    
 
 def fn_menu():
     """Muestra el menú principal y gestiona las opciones del programa.
@@ -256,7 +277,7 @@ def fn_menu():
 
             case 0:
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
-                print("Datos guardados.")
+                print("Datos guardados correctamente.")
                 print("Saliendo...\n")
                 break
 
