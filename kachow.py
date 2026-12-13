@@ -4,16 +4,31 @@ import datetime
 def fn_cargar_datos_lst(archivo_str):
     """Carga una lista desde un archivo JSON.
 
-    Si el archivo esta vacio, no existe o no contiene
-    un JSON valido,devuelve una lista vacía.
+    Si el archivo está vacío, no existe o no contiene
+    un JSON válido, devuelve una lista vacía.
 
-    Arg:
-        archivo_str (str): Ruta del archivo JSOn que se va a leer.
+    Args:
+        archivo_str (str): Ruta del archivo JSON que se va a leer.
 
     Returns:
-        list: Datos leídos del archivo JSON o una lista vacía si no existe.
+        list: Datos leídos del archivo JSON o una lista vacía.
     """
-    print("WIP")
+    try:
+        with open(archivo_str, "r", encoding="utf-8") as x:
+            contenido_str = x.read()
+
+            if contenido_str.strip() != "":
+                datos_lst = json.loads(contenido_str)
+
+                return datos_lst
+
+            return []
+
+    except FileNotFoundError:
+        return []
+
+    except json.JSONDecodeError:
+        return []
 
 
 def fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str):
@@ -30,7 +45,14 @@ def fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_st
     Returns:
         None
     """
-    print("WIP")
+    with open(archivo_historial_str, "w", encoding="utf-8") as x:
+        json.dump(historial_lst, x, indent=4, ensure_ascii=False)
+
+    with open(archivo_piezas_str, "w", encoding="utf-8") as x:
+        json.dump(piezas_lst, x, indent=4, ensure_ascii=False)
+
+    with open(archivo_ventas_str, "w", encoding="utf-8") as x:
+        json.dump(ventas_lst, x, indent=4, ensure_ascii=False)
 
 
 def fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int):
@@ -235,7 +257,7 @@ def fn_menu():
             case 0:
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
                 print("Datos guardados.")
-                print("Saliendo...")
+                print("Saliendo...\n")
                 break
 
             case _:
