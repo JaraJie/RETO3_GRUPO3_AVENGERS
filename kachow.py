@@ -2,6 +2,8 @@ import json
 import datetime
 import pyfiglet
 from colorama import Fore, Style, init
+from art import art
+import coolmessages
 init()
 
 def fn_cargar_datos_lst(archivo_str):
@@ -269,6 +271,7 @@ def fn_menu():
         print("5. Registrar una venta")
         print("6. Exportar informe")
         print("0. Salir")
+        print()
 
         opcion_str = input("Seleccione una opción: ").strip()
 
@@ -278,7 +281,7 @@ def fn_menu():
 
         #Si se produce un error de valor: muestra un mensaje y repite el bucle
         except ValueError:
-            print("Debes introducir un número.")
+            coolmessages.draw("middle_finger_cat", "Debes introducir un número, idiota.")
             continue
 
         match opcion_int:
@@ -306,10 +309,10 @@ def fn_menu():
             case 0:
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
                 print("Datos guardados correctamente.")
-                print("Saliendo...\n")
+                print("Saliendo...", art("formula 1 car"), "\n")
                 break
 
             case _:
-                print("Opción no válida.")
+                coolmessages.draw("peter_griffin", "Opción no válida. ¡Jiji!")
 
 fn_menu()
