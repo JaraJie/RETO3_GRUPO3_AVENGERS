@@ -1,5 +1,8 @@
 import json
 import datetime
+import pyfiglet
+from colorama import Fore, Style, init
+init()
 
 def fn_cargar_datos_lst(archivo_str):
     """Carga una lista desde un archivo JSON.
@@ -244,16 +247,28 @@ def fn_menu():
 
     #El menú se repite hasta que se seleccione la opción de salir.
     while True:
-        print("""
-        ==== KACHOW ====
-        1. Registrar una pieza
-        2. Consultar piezas
-        3. Buscar una pieza
-        4. Modificar una pieza
-        5. Registrar una venta
-        6. Exportar informe
-        0. Salir
-        """)
+        print()
+
+        ### TÍTULO DEL PROGRAMA ###
+        #Genera el título KACHOW con la fuente slant mediante pyfiglet
+        font = pyfiglet.figlet_format("KACHOW", font="slant")
+
+        #Define el color rojo y el brillo del título mediante colorama
+        color = Fore.RED + Style.BRIGHT
+
+        #Muestra el título con el formato aplicado
+        print(color + font)
+
+        #Restablece los colores y estilos
+        print(Style.RESET_ALL)
+
+        print("1. Registrar una pieza")
+        print("2. Consultar piezas")
+        print("3. Buscar una pieza")
+        print("4. Modificar una pieza")
+        print("5. Registrar una venta")
+        print("6. Exportar informe")
+        print("0. Salir")
 
         opcion_str = input("Seleccione una opción: ").strip()
 
