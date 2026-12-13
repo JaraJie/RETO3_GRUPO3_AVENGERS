@@ -14,19 +14,26 @@ def fn_cargar_datos_lst(archivo_str):
         list: Datos leídos del archivo JSON o una lista vacía.
     """
     try:
+        #Abre el archivo JSOn en modo lectura
         with open(archivo_str, "r", encoding="utf-8") as x:
+
+            #Lee el contenido del archivo
             contenido_str = x.read()
 
+            #Comprueba si el archivo no esta vacío
             if contenido_str.strip() != "":
                 datos_lst = json.loads(contenido_str)
 
                 return datos_lst
 
+            #Si el archivo esta vacío devuelve una lista vacía
             return []
 
+    #Si el archivo no existe devuelve una lista vacía
     except FileNotFoundError:
         return []
 
+    #Si el archivo contenie un JSON no válido devuelve una lista vacía
     except json.JSONDecodeError:
         return []
 
@@ -45,12 +52,15 @@ def fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_st
     Returns:
         None
     """
+    #Guarda los registros del historial en su archivo JSON
     with open(archivo_historial_str, "w", encoding="utf-8") as x:
         json.dump(historial_lst, x, indent=4, ensure_ascii=False)
 
+    #Guarda las piezas registradas en su archivo JSON
     with open(archivo_piezas_str, "w", encoding="utf-8") as x:
         json.dump(piezas_lst, x, indent=4, ensure_ascii=False)
 
+    #Guarda las ventas realizadas en su archivo JSON
     with open(archivo_ventas_str, "w", encoding="utf-8") as x:
         json.dump(ventas_lst, x, indent=4, ensure_ascii=False)
 
@@ -180,6 +190,7 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
     Returns:
         None
     """
+    #Comprueba si existen registros en el historial
     if len(historial_lst) == 0:
         print("\nNo hay registros en el historial.")
         print("Volviendo al menú principal...")
@@ -187,10 +198,12 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
     
     print("\nExportando informe...")
 
+    #Abre el archivo TXT en modo escritura
     with open(archivo_informe_str, "w", encoding="utf-8") as x:
         x.write("INFORME DEL HISTORIAL")
         x.write("\n========================================\n")
 
+        #Recorre los registros del historial y escribe los datos
         for registro in historial_lst:
             x.write("\nFecha: " + str(registro["fecha"]) + "\n")
             x.write("Acción: " + str(registro["accion"]) + "\n")
