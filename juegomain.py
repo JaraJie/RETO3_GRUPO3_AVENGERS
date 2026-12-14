@@ -1,9 +1,22 @@
 import os
 
 def fn_limpiar_pantalla():
+    """Limpia la pantalla de la consola.
+    """
     os.system("cls" if os.name == "nt" else "clear")
 
+
 def fn_verdadero_falso():
+    """Ejecuta el cuestionario de verdadero o falso.
+
+    10 preguntas relacionadas con la empleabilidad
+    y permite al usuario responder verdadero (v) o falso (f).
+
+    Cada respuesta correcta suma 1 punto, mientras que las
+    respuestas incorrectas no suman puntos.
+
+    Al finalizar, muestra la puntuación total obtenida.
+    """
     print("\n===== VERDADERO O FALSO =====\n")
     print("INSTRUCCIONES:")
     print("Lee atentamente cada enunciado.")
@@ -192,10 +205,19 @@ def fn_verdadero_falso():
     
     input("\nPulse una tecla para volver al menú.")
 
-    return
-
 
 def fn_tipo_test():
+    """Ejecuta un cuestionario de tipo test.
+
+    15 preguntas con tres opciones de respuesta
+    (A, B o C) relacionadas con la empleabilidad.
+
+    Cada respuesta correcta suma 1 punto y cada respuesta
+    incorrecta penaliza con 0.33 puntos.
+
+    Al finalizar, calcula y muestra la puntuación obtenida
+    sobre 15 puntos y su equivalencia sobre 10.
+    """
     print("\n===== TIPO TEST =====\n")
 
     print("INSTRUCCIONES:")
@@ -640,10 +662,17 @@ def fn_tipo_test():
 
     input("\nPulse una tecla para volver al menú.")
 
-    return
-
 
 def main():
+    """Gestiona el menú principal del juego.
+
+    Muestra las opciones disponibles y permite al usuario
+    seleccionar entre el cuestionario de verdadero o falso,
+    el cuestionario de tipo test o cerrar el programa.
+
+    Comprueba que la opción introducida sea válida y controla
+    los errores cuando el usuario introduce un valor incorrecto.
+    """
     while True:
         print()
         print("===== JUEGO EMPLEABILIDAD =====")
