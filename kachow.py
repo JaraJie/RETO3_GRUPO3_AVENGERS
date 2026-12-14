@@ -85,8 +85,7 @@ def fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int):
     """
 
 
-#Jara: quizás se me olvidó alguna cosa, modificarla si hace falta :)
-def fn_crear_registro_historial(accion_str, id_pieza_int, nombre_pieza_str):
+def fn_crear_registro_historial_dict(accion_str, id_pieza_int, nombre_pieza_str):
     """Crea un diccionario con la información de una acción realizada.
 
     Genera un registro del historial con la fecha y hora actuales,
@@ -100,8 +99,15 @@ def fn_crear_registro_historial(accion_str, id_pieza_int, nombre_pieza_str):
     Returns:
         dict: Diccionario con los datos del registro del historial.
     """
-    print("WIP")
-    #historial_dict = {fecha, "acción": "pieza añadida/pieza modificada/venta realizada", id_pieza, nombre_pieza}
+    #historial_dict = {fecha, "acción": ("pieza añadida/pieza modificada/venta realizada"), id_pieza, nombre_pieza}
+    fecha_str = datetime.datetime.now().strftime("%x %X")
+    registro_historial_dict = {
+        "fecha" : fecha_str,
+        "accion" : accion_str,
+        "id_pieza" : id_pieza_int,
+        "nombre_pieza" : nombre_pieza_str
+    }
+    return registro_historial_dict
 
 
 def fn_registrar_pieza(piezas_lst, historial_lst):
