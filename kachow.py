@@ -1,3 +1,4 @@
+import os
 import json
 import datetime
 import pyfiglet
@@ -127,6 +128,9 @@ def fn_registrar_pieza(piezas_lst, historial_lst):
     print("WIP")
     #piezas_dict = {id_pieza, nombre, precio, cantidad}
 
+    input("\nPulse ENTER para volver al menú principal...")
+    os.system('cls' if os.name == 'nt' else 'clear')
+
 
 def fn_consultar_piezas(piezas_lst):
     """Muestra todas las piezas registradas.
@@ -139,6 +143,9 @@ def fn_consultar_piezas(piezas_lst):
     """
     print("WIP")
 
+    input("\nPulse ENTER para volver al menú principal...")
+    os.system('cls' if os.name == 'nt' else 'clear')
+
 
 def fn_buscar_pieza(piezas_lst):
     """Busca una pieza por su id o parte de su nombre.
@@ -150,6 +157,9 @@ def fn_buscar_pieza(piezas_lst):
         None
     """
     print("WIP")
+
+    input("\nPulse ENTER para volver al menú principal...")
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 
 def fn_modificar_pieza(piezas_lst, historial_lst):
@@ -167,6 +177,9 @@ def fn_modificar_pieza(piezas_lst, historial_lst):
         None
     """
     print("WIP")
+
+    input("\nPulse ENTER para volver al menú principal...")
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 
 def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
@@ -243,6 +256,9 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
 
     print("WIP")
     #ventas_dict = {fecha, cliente, id_pieza, nombre_pieza, cantidad, precio_unidad, total}
+    
+    input("\nPulse ENTER para volver al menú principal...")
+    os.system('cls' if os.name == 'nt' else 'clear')
 
 
 def fn_exportar_informe(historial_lst, archivo_informe_str):
@@ -283,6 +299,9 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
         x.write("FIN DEL INFORME\n")
 
     print("\nInforme exportado correctamente.")
+
+    input("\nPulse ENTER para volver al menú principal...")
+    os.system('cls' if os.name == 'nt' else 'clear')
                     
 
 def fn_menu():
@@ -349,24 +368,30 @@ def fn_menu():
 
         match opcion_int:
             case 1:
+                os.system('cls' if os.name == 'nt' else 'clear')
                 fn_registrar_pieza(piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
 
             case 2:
+                os.system('cls' if os.name == 'nt' else 'clear')
                 fn_consultar_piezas(piezas_lst)
 
             case 3:
+                os.system('cls' if os.name == 'nt' else 'clear')
                 fn_buscar_pieza(piezas_lst)
 
             case 4:
+                os.system('cls' if os.name == 'nt' else 'clear')
                 fn_modificar_pieza(piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
 
             case 5:
+                os.system('cls' if os.name == 'nt' else 'clear')
                 fn_registrar_venta(ventas_lst, piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
 
             case 6:
+                os.system('cls' if os.name == 'nt' else 'clear')
                 fn_exportar_informe(historial_lst, archivo_informe_str)
 
             case 0:
