@@ -192,8 +192,100 @@ def fn_verdadero_falso():
                 print("Falso) Incorrecto. El documento sí lo presenta como referencia para algunas prestaciones, beneficios y servicios.")
                 break
             case _:
-                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
 
+
+    ## V/F 11
+        while True:
+            print("\n11.La empresa debe entregar un recibo individual que justifique el pago del salario")
+    
+            respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+    
+            match respuesta1_str:
+                case "v":
+                    print("Verdadero) Correcto. El documento indica que, al liquidar y pagar el salario, la empresa debe entregar un recibo individual.")
+                    puntos_int += 1
+                    break
+                case "f":
+                    print("Falso) Incorrecto. El recibo justificativo es obligatorio, aunque puede usarse otro modelo acordado que detalle claramente percepciones y deducciones.")
+                    break
+                case _:
+                    print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
+
+
+     ## V/F 12
+            while True:
+                print("\n12.El salario mínimo interprofesional lo fija anualmente el Gobierno")
+        
+                respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        
+                match respuesta1_str:
+                    case "v":
+                        print("Verdadero) Correcto. Así lo explica el material sobre el SMI.")
+                        puntos_int += 1
+                        break
+                    case "f":
+                        print("Falso) Incorrecto.  El documento atribuye al Gobierno la fijación anual del SMI. .")
+                        break
+                    case _:
+                        print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
+
+
+
+     ## V/F 13
+            while True:
+                print("\n13.El empresario puede sancionar a un trabajador quitándole las vacaciones")
+        
+                respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        
+                match respuesta1_str:
+                    case "v":
+                        print("Verdadero) Correcto. El material dice que las sanciones no pueden suprimir periodos de descanso, incluidas las vacaciones.")   
+                        break
+                    case "f":
+                        print("Falso) Incorrecto.  Sí puede haber otras sanciones previstas, como la suspensión de empleo y sueldo, pero no quitar las vacaciones.")
+                        puntos_int += 1
+                        break
+                    case _:
+                        print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
+
+
+    ## V/F 14
+                while True:
+                    print("\n14.Las horas extraordinarias son siempre obligatorias para el trabajador.")
+            
+                    respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+            
+                    match respuesta1_str:
+                        case "v":
+                            print("Verdadero) Correcto. Por regla general son voluntarias, salvo que se hayan pactado o que sean por fuerza mayor.")   
+                            break
+                        case "f":
+                            print("Falso) Incorrecto. El documento recoge esas excepciones a su carácter voluntario.")
+                            puntos_int += 1
+                            break
+                        case _:
+                            print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
+
+
+
+
+        ## V/F 15
+                while True:
+                    print("\n15.El IPREM se usa como referencia para algunas prestaciones, beneficios o servicios públicos")
+            
+                    respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+            
+                    match respuesta1_str:
+                        case "v":
+                            print("Verdadero) Correcto. El material lo define como un índice de referencia para esos fines.")
+                            puntos_int += 1   
+                            break
+                        case "f":
+                            print("Falso) Incorrecto. Esa función sí aparece descrita en el documento.")
+                            break
+                        case _:
+                            print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
     print("\n===== RESULTADO FINAL =====")
     print("Puntuación obtenida:", puntos_int)
