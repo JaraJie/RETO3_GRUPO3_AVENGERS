@@ -208,6 +208,39 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
             break
         print("ERROR. Este campo no puede estar vacio")
 
+    #Solicitar cantidad
+    print("Stock disponible: ", pieza_dict["cantidad"])
+    try:
+        while True:
+            cantidad_int = int(input("Introduce la cantidad a ccomprar de esa pieza: ").strip())
+            if cantidad_int <= 0:
+                print("ERROR. No se puede comprar 0 o un numero negativo.")
+                print("Introduce un valor valido")
+            elif pieza_dict["cantidad"] < cantidad_int:
+                raise ValueError("No hay stock suficiente.")
+            else:
+                break
+            
+    except ValueError as error:
+        print("ERROR.", error)
+        print("Cancelando compra...")
+        return
+
+    #Calcular precio
+    precio_unidad_float = pieza_dict["precio_unidad"]
+    precio_total_flt = round(precio_unidad_float * cantidad_int,2)
+
+    #Crear diccionario venta
+    venta_dict = {
+        "fecha" : datetime.datetime.now().strftime("%x %X"),
+        "cliente" : nombre_cliente_str,
+        "id_pieza" : pieza_dict["id_pieza"],
+        "nombre_pieza" : pieza_dict["nombre_pieza"],
+        "cantidad" : cantidad_int,
+        "precio_unidad" : precio_unidad_float,
+        "total" : precio_total_flt
+    }
+
     print("WIP")
     #ventas_dict = {fecha, cliente, id_pieza, nombre_pieza, cantidad, precio_unidad, total}
 
