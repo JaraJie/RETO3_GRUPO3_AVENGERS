@@ -213,6 +213,8 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
         print(error)
         print("Cancelando compra...")
         return
+    else:
+        print("Pieza encontrada:", pieza_dict["nombre_pieza"])
 
     #Solicitar Nombre Cliente
     while True:
