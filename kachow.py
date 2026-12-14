@@ -184,6 +184,30 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     Returns:
         None
     """
+
+    #Solicitar ID
+    try:
+        id_pieza_int = int(input("Introduce el ID de la pieza: ").strip())
+        pieza_dict = fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int)
+        if pieza_dict is None:
+            raise LookupError("ERROR. Pieza no encontrada.")
+        print()
+    except ValueError:
+        print("ERROR. El ID tiene que ser un numero")
+        print("Cancelando compra...")
+        return
+    except LookupError as error:
+        print(error)
+        print("Cancelando compra...")
+        return
+
+    #Solicitar Nombre Cliente
+    while True:
+        nombre_cliente_str = input("Introduce el nombre del cliente: ").strip().capitalize()
+        if nombre_cliente_str != "":
+            break
+        print("ERROR. Este campo no puede estar vacio")
+
     print("WIP")
     #ventas_dict = {fecha, cliente, id_pieza, nombre_pieza, cantidad, precio_unidad, total}
 
