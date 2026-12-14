@@ -212,7 +212,7 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     print("Stock disponible: ", pieza_dict["cantidad"])
     try:
         while True:
-            cantidad_int = int(input("Introduce la cantidad a ccomprar de esa pieza: ").strip())
+            cantidad_int = int(input("Introduce la cantidad a comprar de esa pieza: ").strip())
             if cantidad_int <= 0:
                 print("ERROR. No se puede comprar 0 o un numero negativo.")
                 print("Introduce un valor valido")
@@ -241,8 +241,22 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
         "total" : precio_total_flt
     }
 
-    print("WIP")
-    #ventas_dict = {fecha, cliente, id_pieza, nombre_pieza, cantidad, precio_unidad, total}
+    #Guardamos la nueva venta y actualizamos el stock
+    ventas_lst.append(venta_dict)
+    pieza_dict["cantidad"] -= cantidad_int
+
+    #Guardamos el nuevo historial
+    historial_dict = fn_crear_registro_historial_dict("Venta realizada", id_pieza_int, pieza_dict["nombre_pieza"])
+    historial_lst.append(historial_dict)
+
+    #Print final de confirmacion de compra
+    print("\nVenta realizada correctamente")
+    print("Cliente:",nombre_cliente_str)
+    print("Pieza:",pieza_dict["nombre_pieza"])
+    print("Cantidad comprada:", cantidad_int)
+    print("Precio total:", precio_total_flt, "€")
+    print("Stock restante:",pieza_dict["cantidad"])
+    print("\nVolviendo al menu principal...")
 
 
 def fn_exportar_informe(historial_lst, archivo_informe_str):
