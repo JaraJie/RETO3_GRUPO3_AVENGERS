@@ -1,10 +1,23 @@
 import os
 
 def fn_limpiar_pantalla():
+    """Limpia la pantalla de la consola.
+    """
     os.system("cls" if os.name == "nt" else "clear")
 
+
 def fn_verdadero_falso():
-    print("\n===== VERDADERO O FALSO =====")
+    """Ejecuta el cuestionario de verdadero o falso.
+
+    10 preguntas relacionadas con la empleabilidad
+    y permite al usuario responder verdadero (v) o falso (f).
+
+    Cada respuesta correcta suma 1 punto, mientras que las
+    respuestas incorrectas no suman puntos.
+
+    Al finalizar, muestra la puntuación total obtenida.
+    """
+    print("\n===== VERDADERO O FALSO =====\n")
     print("INSTRUCCIONES:")
     print("Lee atentamente cada enunciado.")
     print("Selecciona Verdadero (v) o Falso (f).")
@@ -13,6 +26,7 @@ def fn_verdadero_falso():
     print("Al finalizar, podrás ver tu puntuación total.")
     print()
     print("¡Mucha suerte!")
+
     puntos_int = 0
 
     ## V/F 1
@@ -32,50 +46,47 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
-
     ## V/F 2
     while True:
         print("\n2. En el trabajo por cuenta ajena, los resultados del trabajo pertenecen al trabajador que los realiza.")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta2_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta2_str:
             case "v":
                 print("Verdadero) Incorrecto. En el trabajo por cuenta ajena, los frutos del trabajo pertenecen al empresario desde que se producen.")
-                puntos_int += 1
                 break
             case "f":
                 print("Falso) Correcto. El trabajador presta sus servicios para otra persona, que recibe los resultados.")
+                puntos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
-
 
     ## V/F 3
     while True:
         print("\n3. Un convenio colectivo puede empeorar los mínimos que establece el Estatuto de los Trabajadores")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta3_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta3_str:
             case "v":
                 print("Verdadero) Incorrecto. El documento indica que el convenio puede mejorar las condiciones del Estatuto, pero no empeorarlas.")
-                puntos_int += 1
                 break
             case "f":
                 print("Falso) Correcto. Debe respetar los mínimos establecidos por las normas de rango superior.")
+                puntos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
-
 
     ## V/F 4
     while True:
         print("\n4. La jornada ordinaria máxima es de 40 horas semanales de promedio en cómputo anual.")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta4_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta4_str:
             case "v":
                 print("Verdadero) Correcto. Así figura en el material sobre la jornada de trabajo.")
                 puntos_int += 1
@@ -86,14 +97,13 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
-
     ## V/F 5
     while True:
         print("\n5. Las vacaciones anuales mínimas son de 30 días naturales y, por regla general, no se pueden cambiar por dinero.")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta5_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta5_str:
             case "v":
                 print("Verdadero) Correcto. El material fija ese mínimo y señala que solo se compensan con dinero si termina la relación laboral sin haberlas disfrutado.")
                 puntos_int += 1
@@ -104,32 +114,30 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
-
     ## V/F 6
     while True:
-        print(f"\n6. El salario en especie puede superar el 30 % del salario total?")
+        print("\n¿6. El salario en especie puede superar el 30% del salario total?")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta6_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta6_str:
             case "v":
-                print("Verdadero) Incorrecto. El documento establece que el salario en especie no puede superar el 30 %.")
-                puntos_int += 1
+                print("Verdadero) Incorrecto. El salario en especie no puede superar el 30% del salario total.")
                 break
             case "f":
-                print("Falso) INCORRECTA. [Razon].")
+                print("Falso) Correcto. El salario en especie tiene un límite máximo del 30% del salario total.")
+                puntos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
-
-
+    
     ## V/F 7
     while True:
         print("\n7. El salario neto se obtiene restando las deducciones al total devengado o salario bruto")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta7_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta7_str:
             case "v":
                 print("Verdadero) Correcto. La nómina calcula el líquido a percibir restando el total a deducir del total devengado.")
                 puntos_int += 1
@@ -140,14 +148,13 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
-
     ## V/F 8
     while True:
         print("\n8. La base de cotización por contingencias profesionales se calcula sumando las horas extraordinarias a la base por contingencias comunes")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta8_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta8_str:
             case "v":
                 print("Verdadero) Correcto. El material presenta la fórmula BCCP = BCCC + horas extraordinarias.")
                 puntos_int += 1
@@ -158,14 +165,13 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
-
     ## V/F 9
     while True:
         print("\n9. La aportación del trabajador a la Seguridad Social se descuenta en la nómina")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta9_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta9_str:
             case "v":
                 print("Verdadero) Correcto. Las aportaciones del trabajador aparecen entre las deducciones de la nómina.")
                 puntos_int += 1
@@ -176,16 +182,15 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
-
     ## V/F 10
     while True:
         print("\n10. El IPREM se utiliza como índice de referencia para determinar algunas prestaciones, beneficios o servicios públicos")
 
-        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+        respuesta10_str = input("\nSeleccione una opción (v/f): ").strip().lower()
 
-        match respuesta1_str:
+        match respuesta10_str:
             case "v":
-                print("Verdadero) Correcto. Esa es la función que describe el material para el IPREM..")
+                print("Verdadero) Correcto. Esa es la función que describe el material para el IPREM.")
                 puntos_int += 1
                 break
             case "f":
@@ -289,12 +294,22 @@ def fn_verdadero_falso():
 
     print("\n===== RESULTADO FINAL =====")
     print("Puntuación obtenida:", puntos_int)
+    
     input("\nPulse una tecla para volver al menú.")
-
-    return
 
 
 def fn_tipo_test():
+    """Ejecuta un cuestionario de tipo test.
+
+    15 preguntas con tres opciones de respuesta
+    (A, B o C) relacionadas con la empleabilidad.
+
+    Cada respuesta correcta suma 1 punto y cada respuesta
+    incorrecta penaliza con 0.33 puntos.
+
+    Al finalizar, calcula y muestra la puntuación obtenida
+    sobre 15 puntos y su equivalencia sobre 10.
+    """
     print("\n===== TIPO TEST =====\n")
 
     print("INSTRUCCIONES:")
@@ -334,8 +349,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 2
     while True:
         print("\n2. ¿Cuál es la norma básica del Derecho laboral?")
@@ -352,7 +368,6 @@ def fn_tipo_test():
                 break
             case "b":
                 print("B) CORRECTA. Porque el Estatuto de los Trabajadores regula las condiciones de trabajo.")
-                incorrectos_int += 1
                 puntos_int += 1
                 break
             case "c":
@@ -362,8 +377,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 3
     while True:
         print("\n3. ¿Qué es un convenio colectivo?")
@@ -389,8 +405,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 4
     while True:
         print("\n4. ¿Qué organismo controla que se cumpla la normativa laboral?")
@@ -416,8 +433,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 5
     while True:
         print("\n5. ¿Qué es el derecho a la ocupación efectiva?")
@@ -443,8 +461,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 6
     while True:
         print("\n6. ¿Qué porcentaje máximo puede representar el salario en especie sobre el salario total?")
@@ -470,8 +489,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 7
     while True:
         print("\n7. ¿Qué interés de mora debe abonar el empresario por retrasarse en el pago del salario?")
@@ -497,8 +517,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 8
     while True:
         print("\n8. ¿Qué es el SMI?")
@@ -524,8 +545,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 9
     while True:
         print("\n9. ¿Qué función tiene el FOGASA?")
@@ -551,8 +573,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 10
     while True:
         print("\n10. ¿Cómo se calcula el salario neto?")
@@ -578,8 +601,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 11
     while True:
         print("\n11. ¿Qué es un contrato de trabajo?")
@@ -605,8 +629,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 12
     while True:
         print("\n12. ¿En qué caso puede trabajar legalmente un menor de 16 años?")
@@ -632,8 +657,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 13
     while True:
         print("\n13. ¿Qué contratos pueden celebrarse verbalmente?")
@@ -659,8 +685,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 14
     while True:
         print("\n14. ¿En qué plazo debe el empresario comunicar el contrato a la oficina de empleo?")
@@ -686,8 +713,9 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-    input("Pulsa Enter para continuar")
+    input("\nPulsa Enter para continuar")
     fn_limpiar_pantalla()
+
     #PREGUNTA 15
     while True:
         print("\n15. ¿Qué sucede si un contrato contiene una cláusula abusiva o en fraude de ley?")
@@ -713,9 +741,10 @@ def fn_tipo_test():
             case _:
                 print("Opción no válida. Introduce A, B o C.")
 
-
     puntuacion_final_flt = puntos_int - incorrectos_int * 0.33
+
     print("\n===== RESULTADO FINAL =====")
+
     if puntuacion_final_flt <= 0:
         print("Puntuación obtenida: 0")
         print("Revisa los temarios!!!")
@@ -725,10 +754,17 @@ def fn_tipo_test():
 
     input("\nPulse una tecla para volver al menú.")
 
-    return
-
 
 def main():
+    """Gestiona el menú principal del juego.
+
+    Muestra las opciones disponibles y permite al usuario
+    seleccionar entre el cuestionario de verdadero o falso,
+    el cuestionario de tipo test o cerrar el programa.
+
+    Comprueba que la opción introducida sea válida y controla
+    los errores cuando el usuario introduce un valor incorrecto.
+    """
     while True:
         print()
         print("===== JUEGO EMPLEABILIDAD =====")
