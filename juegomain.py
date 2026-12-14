@@ -5,9 +5,198 @@ def fn_limpiar_pantalla():
 
 def fn_verdadero_falso():
     print("\n===== VERDADERO O FALSO =====")
+    print("INSTRUCCIONES:")
+    print("Lee atentamente cada enunciado.")
+    print("Selecciona Verdadero (v) o Falso (f).")
+    print("Por cada respuesta correcta conseguirás 1 punto.")
+    print("Las respuestas incorrectas no suman puntos.")
+    print("Al finalizar, podrás ver tu puntuación total.")
+    print()
+    print("¡Mucha suerte!")
+    puntos_int = 0
 
-    ### CÓDIGO  ###
+    ## V/F 1
+    while True:
+        print("\n1. En una relación laboral, el empresario organiza y dirige la actividad del trabajador")
 
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. La relación laboral es dependiente: el empresario organiza y dirige el trabajo.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Incorrecto. Esa dirección por parte del empresario es una de las características de la relación laboral.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 2
+    while True:
+        print("\n2. En el trabajo por cuenta ajena, los resultados del trabajo pertenecen al trabajador que los realiza.")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Incorrecto. En el trabajo por cuenta ajena, los frutos del trabajo pertenecen al empresario desde que se producen.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Correcto. El trabajador presta sus servicios para otra persona, que recibe los resultados.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 3
+    while True:
+        print("\n3. Un convenio colectivo puede empeorar los mínimos que establece el Estatuto de los Trabajadores")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Incorrecto. El documento indica que el convenio puede mejorar las condiciones del Estatuto, pero no empeorarlas.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Correcto. Debe respetar los mínimos establecidos por las normas de rango superior.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 4
+    while True:
+        print("\n4. La jornada ordinaria máxima es de 40 horas semanales de promedio en cómputo anual.")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. Así figura en el material sobre la jornada de trabajo.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Incorrecto. El documento establece ese máximo como promedio anual.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 5
+    while True:
+        print("\n5. Las vacaciones anuales mínimas son de 30 días naturales y, por regla general, no se pueden cambiar por dinero.")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. El material fija ese mínimo y señala que solo se compensan con dinero si termina la relación laboral sin haberlas disfrutado.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) INCORRECTA. [Razon].Falso) Incorrecto. La regla general es disfrutarlas, no sustituirlas por un pago.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 6
+    while True:
+        print(f"\n6. El salario en especie puede superar el 30 % del salario total?")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Incorrecto. El documento establece que el salario en especie no puede superar el 30 %.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) INCORRECTA. [Razon].")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 7
+    while True:
+        print("\n7. El salario neto se obtiene restando las deducciones al total devengado o salario bruto")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. La nómina calcula el líquido a percibir restando el total a deducir del total devengado.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Incorrecto. Las deducciones sí se restan para obtener el salario neto.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 8
+    while True:
+        print("\n8. La base de cotización por contingencias profesionales se calcula sumando las horas extraordinarias a la base por contingencias comunes")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. El material presenta la fórmula BCCP = BCCC + horas extraordinarias.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Incorrecto. Esa suma sí forma parte del cálculo indicado para la base por contingencias profesionales.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 9
+    while True:
+        print("\n9. La aportación del trabajador a la Seguridad Social se descuenta en la nómina")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. Las aportaciones del trabajador aparecen entre las deducciones de la nómina.")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Incorrecto. El documento las incluye en el apartado de deducciones.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    ## V/F 10
+    while True:
+        print("\n10. El IPREM se utiliza como índice de referencia para determinar algunas prestaciones, beneficios o servicios públicos")
+
+        respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+
+        match respuesta1_str:
+            case "v":
+                print("Verdadero) Correcto. Esa es la función que describe el material para el IPREM..")
+                puntos_int += 1
+                break
+            case "f":
+                print("Falso) Incorrecto. El documento sí lo presenta como referencia para algunas prestaciones, beneficios y servicios.")
+                break
+            case _:
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
+
+
+    print("\n===== RESULTADO FINAL =====")
+    print("Puntuación obtenida:", puntos_int)
     input("\nPulse una tecla para volver al menú.")
 
     return
