@@ -204,9 +204,9 @@ def fn_verdadero_falso():
         while True:
             print("\n11.La empresa debe entregar un recibo individual que justifique el pago del salario")
     
-            respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+            respuesta11_str = input("\nSeleccione una opción (v/f): ").strip().lower()
     
-            match respuesta1_str:
+            match respuesta11_str:
                 case "v":
                     print("Verdadero) Correcto. El documento indica que, al liquidar y pagar el salario, la empresa debe entregar un recibo individual.")
                     puntos_int += 1
@@ -222,9 +222,9 @@ def fn_verdadero_falso():
             while True:
                 print("\n12.El salario mínimo interprofesional lo fija anualmente el Gobierno")
         
-                respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+                respuesta12_str = input("\nSeleccione una opción (v/f): ").strip().lower()
         
-                match respuesta1_str:
+                match respuesta12_str:
                     case "v":
                         print("Verdadero) Correcto. Así lo explica el material sobre el SMI.")
                         puntos_int += 1
@@ -241,9 +241,9 @@ def fn_verdadero_falso():
             while True:
                 print("\n13.El empresario puede sancionar a un trabajador quitándole las vacaciones")
         
-                respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+                respuesta13_str = input("\nSeleccione una opción (v/f): ").strip().lower()
         
-                match respuesta1_str:
+                match respuesta13_str:
                     case "v":
                         print("Verdadero) Correcto. El material dice que las sanciones no pueden suprimir periodos de descanso, incluidas las vacaciones.")   
                         break
@@ -259,9 +259,9 @@ def fn_verdadero_falso():
                 while True:
                     print("\n14.Las horas extraordinarias son siempre obligatorias para el trabajador.")
             
-                    respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+                    respuesta14_str = input("\nSeleccione una opción (v/f): ").strip().lower()
             
-                    match respuesta1_str:
+                    match respuesta14_str:
                         case "v":
                             print("Verdadero) Correcto. Por regla general son voluntarias, salvo que se hayan pactado o que sean por fuerza mayor.")   
                             break
@@ -279,9 +279,9 @@ def fn_verdadero_falso():
                 while True:
                     print("\n15.El IPREM se usa como referencia para algunas prestaciones, beneficios o servicios públicos")
             
-                    respuesta1_str = input("\nSeleccione una opción (v/f): ").strip().lower()
+                    respuesta15_str = input("\nSeleccione una opción (v/f): ").strip().lower()
             
-                    match respuesta1_str:
+                    match respuesta15_str:
                         case "v":
                             print("Verdadero) Correcto. El material lo define como un índice de referencia para esos fines.")
                             puntos_int += 1   
