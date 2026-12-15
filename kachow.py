@@ -85,6 +85,21 @@ def fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int):
         dict | None: Diccionario de la pieza encontrada o None si no existe.
     """
 
+    if len(piezas_lst) == 0:
+        print("No hay piezas registradas.")
+        return 
+
+    encontrado_bool=False
+
+    for pieza_dict in piezas_lst:
+        if pieza_dict["id_pieza"] == id_pieza_int:
+            encontrado_bool = True
+            return pieza_dict
+
+    if encontrado_bool is False: 
+        print("Pieza no encontrada.")
+        return None 
+
 
 def fn_crear_registro_historial_dict(accion_str, id_pieza_int, nombre_pieza_str):
     """Crea un diccionario con la información de una acción realizada.
