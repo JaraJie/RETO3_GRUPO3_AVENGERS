@@ -342,6 +342,21 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     precio_unidad_float = pieza_dict["precio_unidad"]
     precio_total_flt = round(precio_unidad_float * cantidad_int,2)
 
+    #Confirmación de compra
+    os.system('cls' if os.name == 'nt' else 'clear')
+    while True:
+        print("=Detalles de la compra=")
+        print("Cliente:",nombre_cliente_str)
+        print("Pieza:",pieza_dict["nombre_pieza"])
+        print("Cantidad comprada:", cantidad_int)
+        print("Precio total:", precio_total_flt, "€")
+        respuesta_str = input("¿Deseas confirmar la compra? (y/n): ")
+        if respuesta_str == "y":
+            break
+        elif respuesta_str == "n":
+            return
+        print("ERROR. Respuesta no valida")
+
     #Crear diccionario venta
     venta_dict = {
         "fecha" : datetime.datetime.now().strftime("%x %X"),
@@ -363,10 +378,6 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
 
     #Print final de confirmacion de compra
     print("\nVenta realizada correctamente\n")
-    print("Cliente:",nombre_cliente_str)
-    print("Pieza:",pieza_dict["nombre_pieza"])
-    print("Cantidad comprada:", cantidad_int)
-    print("Precio total:", precio_total_flt, "€")
     print("Stock restante:",pieza_dict["cantidad"])
     print("\nVolviendo al menu principal...")
 
