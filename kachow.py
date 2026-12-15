@@ -142,8 +142,8 @@ def fn_registrar_pieza(piezas_lst, historial_lst):
     Returns:
         None
     """
-    print("REGISTRAR PIEZA")
-    nombre_pieza_str = input("Nombre de la pieza: ").strip().title()
+    print("=== REGISTRAR PIEZA ===")
+    nombre_pieza_str = input("\nNombre de la pieza: ").strip().title()
     if not nombre_pieza_str:
         print("ERROR. El nombre no puede estar vacío.")
     else:
@@ -185,12 +185,14 @@ def fn_consultar_piezas(piezas_lst):
         print("No hay piezas registradas.")
         return 
 
+    print("=== LISTA DE PIEZAS ===")
+
     #Muestra los datos de las piezas registradas. 
-    print("=====Lista de piezas=====")
-    print("----------------------------------------")
     for pieza_dict in piezas_lst:
+        print()
         for clave, valor in pieza_dict.items():
             print(clave, ":", valor)
+        print()
         print("----------------------------------------")
 
 
@@ -208,17 +210,21 @@ def fn_buscar_pieza(piezas_lst):
         print("Volviendo al menú principal...")
         return
 
-    busqueda_str = input("Introduce el ID de la pieza o parte de su nombre: ").strip().lower()
+    print("=== BUSCAR PIEZA ===")
+
+    busqueda_str = input("\nIntroduce el ID de la pieza o parte de su nombre: ").strip().lower()
 
     encontrado_bool = False
 
     #Recorre las piezas de la lista de piezas y muestra las que coinciden con el id o parte del nombre
     for pieza in piezas_lst:
+        print()
         if str(pieza["id_pieza"]) == busqueda_str or busqueda_str in pieza["nombre_pieza"].lower():
             encontrado_bool = True
 
             for x, y in pieza.items():
                 print(x, ":", y)
+            print()
             print("----------------------------------------")
 
     #Si no muestra un mensaje
@@ -227,10 +233,23 @@ def fn_buscar_pieza(piezas_lst):
 
 
 def fn_modificar_pieza(piezas_lst, historial_lst):
-    """Modifica precio y existencias y registra el cambio en el historial."""
-    print("MODIFICAR PRECIO Y EXISTENCIAS")
+    """Modifica el precio y la cantidad de una pieza existente.
+
+    Solicita el id de la pieza y permite actualizar
+    únicamente su precio y su cantidad. También
+    registra la modificación en el historial.
+
+    Args:
+        piezas_lst (list): Lista de piezas que contiene la pieza que se modificará.
+        historial_lst (list): Lista donde se registrará la acción realizada.
+
+    Returns:
+        None
+    """
+    print("=== MODIFICAR PRECIO Y EXISTENCIAS ===")
+
     try:
-        id_pieza_int = int(input("Introduce el ID de la pieza: ").strip())
+        id_pieza_int = int(input("\nIntroduce el ID de la pieza: ").strip())
     except ValueError:
         print("ERROR. El ID debe ser un número entero.")
     else:
@@ -258,6 +277,7 @@ def fn_modificar_pieza(piezas_lst, historial_lst):
             except ValueError as error:
                 print("ERROR. Introduce un precio válido y una cantidad entera.", error)
 
+
 def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     """Registra una nueva venta en la lista de ventas.
 
@@ -273,10 +293,11 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     Returns:
         None
     """
+    print("=== REGISTRAR VENTAS ===")
 
     #Solicitar ID
     try:
-        id_pieza_int = int(input("Introduce el ID de la pieza: ").strip())
+        id_pieza_int = int(input("\nIntroduce el ID de la pieza: ").strip())
         pieza_dict = fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int)
         if pieza_dict is None:
             raise LookupError("ERROR. Pieza no encontrada.")
@@ -341,7 +362,7 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     historial_lst.append(historial_dict)
 
     #Print final de confirmacion de compra
-    print("\nVenta realizada correctamente")
+    print("\nVenta realizada correctamente\n")
     print("Cliente:",nombre_cliente_str)
     print("Pieza:",pieza_dict["nombre_pieza"])
     print("Cantidad comprada:", cantidad_int)

@@ -1,1 +1,14 @@
-[]
+[
+    {
+        "id_pieza": 1,
+        "nombre_pieza": "Motor",
+        "precio_unidad": 500.0,
+        "cantidad": 1
+    },
+    {
+        "id_pieza": 2,
+        "nombre_pieza": "Tornillo",
+        "precio_unidad": 2.0,
+        "cantidad": 6
+    }
+]

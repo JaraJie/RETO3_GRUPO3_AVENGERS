@@ -1,1 +1,29 @@
-[]
+[
+    {
+        "fecha": "12/15/26 12:29:04",
+        "cliente": "Jara",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor",
+        "cantidad": 2,
+        "precio_unidad": 500.0,
+        "total": 1000.0
+    },
+    {
+        "fecha": "12/15/26 12:29:50",
+        "cliente": "Maitane",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor",
+        "cantidad": 1,
+        "precio_unidad": 500.0,
+        "total": 500.0
+    },
+    {
+        "fecha": "12/15/26 12:31:04",
+        "cliente": "Marco",
+        "id_pieza": 2,
+        "nombre_pieza": "Tornillo",
+        "cantidad": 4,
+        "precio_unidad": 2.0,
+        "total": 8.0
+    }
+]

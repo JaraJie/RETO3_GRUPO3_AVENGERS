@@ -1,1 +1,44 @@
-[]
+[
+    {
+        "fecha": "12/15/26 12:18:11",
+        "accion": "Pieza añadida",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor"
+    },
+    {
+        "fecha": "12/15/26 12:19:51",
+        "accion": "Pieza añadida",
+        "id_pieza": 2,
+        "nombre_pieza": "Tornillo"
+    },
+    {
+        "fecha": "12/15/26 12:27:10",
+        "accion": "Pieza modificada",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor"
+    },
+    {
+        "fecha": "12/15/26 12:27:49",
+        "accion": "Pieza modificada",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor"
+    },
+    {
+        "fecha": "12/15/26 12:29:04",
+        "accion": "Venta realizada",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor"
+    },
+    {
+        "fecha": "12/15/26 12:29:50",
+        "accion": "Venta realizada",
+        "id_pieza": 1,
+        "nombre_pieza": "Motor"
+    },
+    {
+        "fecha": "12/15/26 12:31:04",
+        "accion": "Venta realizada",
+        "id_pieza": 2,
+        "nombre_pieza": "Tornillo"
+    }
+]
