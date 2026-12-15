@@ -166,7 +166,7 @@ def fn_consultar_piezas(piezas_lst):
     #Muestra los datos de las piezas registradas. 
     for pieza_dict in piezas_lst:
         for clave, valor in pieza_dict.items():
-            print(clave + ":", valor)
+            print(clave, ":", valor)
         print("----------------------------------------")
 
     input("\nPulse ENTER para volver al menú principal...")
@@ -182,7 +182,25 @@ def fn_buscar_pieza(piezas_lst):
     Returns:
         None
     """
-    print("WIP")
+    if len(piezas_lst) == 0:
+        print("\nNo hay piezas disponibles.")
+        print("Volviendo al menú principal...")
+        return
+
+    busqueda_str = input("Introduce el ID de la pieza o parte de su nombre: ").strip().lower()
+
+    encontrado_bool = False
+
+    for pieza in piezas_lst:
+        if pieza["id_pieza"] == busqueda_str or busqueda_str in pieza["nombre_pieza"].lower():
+            encontrado_bool = True
+
+            for x, y in pieza.items():
+                print(x, ":", y)
+            print("----------------------------------------")
+
+    if encontrado_bool is False:
+        print("\nPieza no encontrada.")
 
     input("\nPulse ENTER para volver al menú principal...")
     os.system('cls' if os.name == 'nt' else 'clear')
