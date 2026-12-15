@@ -84,18 +84,20 @@ def fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int):
     Returns:
         dict | None: Diccionario de la pieza encontrada o None si no existe.
     """
-
-    if len(piezas_lst) == 0:
+    #Comprobar longitud de piezas lista.
+    if len(piezas_lst) == 0: 
         print("No hay piezas registradas.")
         return 
 
     encontrado_bool=False
 
+    #Recorre piezas lista y si el ID coincide devuelve el diccionario.
     for pieza_dict in piezas_lst:
         if pieza_dict["id_pieza"] == id_pieza_int:
             encontrado_bool = True
             return pieza_dict
-
+        
+    #Si no encuentra el id no devuelve nada.
     if encontrado_bool is False: 
         print("Pieza no encontrada.")
         return None 
