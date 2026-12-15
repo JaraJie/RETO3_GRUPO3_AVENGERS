@@ -422,6 +422,7 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
 
     print("\nInforme exportado correctamente.")
 
+
 def fn_exportar_excel(piezas_lst, excel_str):
     """
     Exporta las piezas registradas a un archivo Excel.
