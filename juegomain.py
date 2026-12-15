@@ -13,7 +13,7 @@ def fn_verdadero_falso():
     y permite al usuario responder verdadero (v) o falso (f).
 
     Cada respuesta correcta suma 1 punto, mientras que las
-    respuestas incorrectas restan -0,5.
+    respuestas incorrectas restan 0,5.
 
     Al finalizar, muestra la puntuación total obtenida.
     """
@@ -43,8 +43,8 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. Esa dirección por parte del empresario es una de las características de la relación laboral.")
-                break
                 incorrectos_int += 1
+                break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
@@ -254,15 +254,15 @@ def fn_verdadero_falso():
 
         match respuesta13_str:
             case "v":
-                print("Verdadero) Correcto. El material dice que las sanciones no pueden suprimir periodos de descanso, incluidas las vacaciones.")   
-                puntos_int += 1
-                break
-            case "f":
-                print("Falso) Incorrecto.  Sí puede haber otras sanciones previstas, como la suspensión de empleo y sueldo, pero no quitar las vacaciones.")
+                print("Verdadero) Incorrecto. Las sanciones no pueden suprimir periodos de descanso, incluidas las vacaciones.")
                 incorrectos_int += 1
                 break
+            case "f":
+                print("Falso) Correcto. El empresario no puede sancionar a un trabajador quitándole las vacaciones.")
+                puntos_int += 1
+                break
             case _:
-                print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
+                print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
     ## V/F 14
     while True:
@@ -272,12 +272,12 @@ def fn_verdadero_falso():
 
         match respuesta14_str:
             case "v":
-                print("Verdadero) Correcto. Por regla general son voluntarias, salvo que se hayan pactado o que sean por fuerza mayor.")   
-                puntos_int += 1
+                print("Verdadero) Incorrecto. Por regla general, las horas extraordinarias son voluntarias, salvo determinadas excepciones.")
+                incorrectos_int += 1
                 break
             case "f":
-                print("Falso) Incorrecto. El documento recoge esas excepciones a su carácter voluntario.")
-                incorrectos_int += 1
+                print("Falso) Correcto. Las horas extraordinarias no son siempre obligatorias.")
+                puntos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
@@ -334,7 +334,7 @@ def fn_tipo_test():
     print("Lee atentamente cada pregunta.")
     print("Selecciona A, B o C.")
     print("Por cada respuesta correcta conseguirás 1 punto.")
-    print("Las respuestas incorrectas penalizarán con un -0.33%.")
+    print("Las respuestas incorrectas penalizarán con un -0.33 puntos.")
     print("Al finalizar, podrás ver tu puntuación total.")
     print()
     print("¡Mucha suerte!")
