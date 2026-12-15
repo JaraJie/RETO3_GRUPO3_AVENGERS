@@ -142,8 +142,33 @@ def fn_registrar_pieza(piezas_lst, historial_lst):
     Returns:
         None
     """
-    print("WIP")
-    #piezas_dict = {id_pieza, nombre, precio, cantidad}
+    print("REGISTRAR PIEZA")
+    nombre_pieza_str = input("Nombre de la pieza: ").strip().title()
+    if not nombre_pieza_str:
+        print("ERROR. El nombre no puede estar vacío.")
+    else:
+        try:
+            precio_unidad_float = float(input("Precio por unidad (€): ").strip().replace(",", "."))
+            cantidad_int = int(input("Existencias iniciales: ").strip())
+            if precio_unidad_float <= 0:
+                print("ERROR. El precio debe ser mayor que cero.")
+            elif cantidad_int < 0:
+                print("ERROR. Las existencias no pueden ser negativas.")
+            else:
+                id_pieza_int = 1
+                for pieza in piezas_lst:
+                    if pieza.get("id_pieza", 0) >= id_pieza_int:
+                        id_pieza_int = pieza["id_pieza"] + 1
+                piezas_lst.append({
+                    "id_pieza": id_pieza_int,
+                    "nombre_pieza": nombre_pieza_str,
+                    "precio_unidad": round(precio_unidad_float, 2),
+                    "cantidad": cantidad_int
+                })
+                historial_lst.append(fn_crear_registro_historial_dict("Pieza añadida", id_pieza_int, nombre_pieza_str))
+                print(f"Pieza registrada correctamente (ID {id_pieza_int}).")
+        except ValueError as error:
+            print("ERROR. Datos no válidos:", error)
 
     input("\nPulse ENTER para volver al menú principal...")
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -209,24 +234,38 @@ def fn_buscar_pieza(piezas_lst):
 
 
 def fn_modificar_pieza(piezas_lst, historial_lst):
-    """Modifica el precio y la cantidad de una pieza existente.
-
-    Solicita el id de la pieza y permite actualizar
-    únicamente su precio y su cantidad. También
-    registra la modificación en el historial.
-
-    Args:
-        piezas_lst (list): Lista de piezas que contiene la pieza que se modificará.
-        historial_lst (list): Lista donde se registrará la acción realizada.
-
-    Returns:
-        None
-    """
-    print("WIP")
-
+    """Modifica precio y existencias y registra el cambio en el historial."""
+    print("MODIFICAR PRECIO Y EXISTENCIAS")
+    try:
+        id_pieza_int = int(input("Introduce el ID de la pieza: ").strip())
+    except ValueError:
+        print("ERROR. El ID debe ser un número entero.")
+    else:
+        pieza_dict = fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int)
+        if pieza_dict is None:
+            print("ERROR. No existe una pieza con ese ID.")
+        else:
+            print(f"{pieza_dict["nombre_pieza"]} | Precio actual: {pieza_dict["precio_unidad"]} € | Existencias: {pieza_dict["cantidad"]}")
+            try:
+                precio_input = input("Nuevo precio (€), INTRO para mantener lo mismo: ").strip()
+                cantidad_input = input("Nuevas existencias, Pulsa INTRO para mantener lo mismo: ").strip()
+                nuevo_precio = pieza_dict["precio_unidad"] if not precio_input else float(precio_input.replace(",", "."))
+                nueva_cantidad = pieza_dict["cantidad"] if not cantidad_input else int(cantidad_input)
+                if nuevo_precio <= 0:
+                    print("ERROR. El precio debe ser mayor que cero.")
+                elif nueva_cantidad < 0:
+                    print("ERROR. Las existencias no pueden ser negativas.")
+                elif not precio_input and not cantidad_input:
+                    print("No se ha realizado ningún cambio.")
+                else:
+                    pieza_dict["precio_unidad"] = round(nuevo_precio, 2)
+                    pieza_dict["cantidad"] = nueva_cantidad
+                    historial_lst.append(fn_crear_registro_historial_dict("Pieza modificada", id_pieza_int, pieza_dict["nombre_pieza"]))
+                    print("Precio y existencias actualizados correctamente.")
+            except ValueError as error:
+                print("ERROR. Introduce un precio válido y una cantidad entera.", error)
     input("\nPulse ENTER para volver al menú principal...")
     os.system('cls' if os.name == 'nt' else 'clear')
-
 
 def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     """Registra una nueva venta en la lista de ventas.
