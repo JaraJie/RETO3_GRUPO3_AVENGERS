@@ -158,7 +158,14 @@ def fn_consultar_piezas(piezas_lst):
     Returns:
         None
     """
-    print("WIP")
+    if len(piezas_lst) == 0:
+        print("No hay piezas registradas.")
+        return 
+
+    for pieza_dict in piezas_lst:
+        for clave, valor in pieza_dict.items():
+            print(clave + ":", valor)
+        print("----------------------------------------")
 
     input("\nPulse ENTER para volver al menú principal...")
     os.system('cls' if os.name == 'nt' else 'clear')
