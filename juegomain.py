@@ -300,10 +300,17 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    puntuacion_final_flt = puntos_int - incorrectos_int * 0.5
     print("\n===== RESULTADO FINAL =====")
+
+    
+    if puntuacion_final_flt <= 0:
+        print("Puntuación obtenida: 0")
+        print("Revisa los temarios!!!")
+        return
     print("Aciertos:", puntos_int)
     print("Fallos:", incorrectos_int)
-    print("Puntuación Final:", puntos_int - incorrectos_int * 0.5 )
+    print("Puntuación Final:",  puntuacion_final_flt)
 
     
     input("\nPulse una tecla para volver al menú.")
