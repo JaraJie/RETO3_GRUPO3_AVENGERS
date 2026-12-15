@@ -170,9 +170,6 @@ def fn_registrar_pieza(piezas_lst, historial_lst):
         except ValueError as error:
             print("ERROR. Datos no válidos:", error)
 
-    input("\nPulse ENTER para volver al menú principal...")
-    os.system('cls' if os.name == 'nt' else 'clear')
-
 
 def fn_consultar_piezas(piezas_lst):
     """Muestra todas las piezas registradas.
@@ -195,9 +192,6 @@ def fn_consultar_piezas(piezas_lst):
         for clave, valor in pieza_dict.items():
             print(clave, ":", valor)
         print("----------------------------------------")
-
-    input("\nPulse ENTER para volver al menú principal...")
-    os.system('cls' if os.name == 'nt' else 'clear')
 
 
 def fn_buscar_pieza(piezas_lst):
@@ -231,9 +225,6 @@ def fn_buscar_pieza(piezas_lst):
     if encontrado_bool is False:
         print("\nPieza no encontrada.")
 
-    input("\nPulse ENTER para volver al menú principal...")
-    os.system('cls' if os.name == 'nt' else 'clear')
-
 
 def fn_modificar_pieza(piezas_lst, historial_lst):
     """Modifica precio y existencias y registra el cambio en el historial."""
@@ -266,8 +257,6 @@ def fn_modificar_pieza(piezas_lst, historial_lst):
                     print("Precio y existencias actualizados correctamente.")
             except ValueError as error:
                 print("ERROR. Introduce un precio válido y una cantidad entera.", error)
-    input("\nPulse ENTER para volver al menú principal...")
-    os.system('cls' if os.name == 'nt' else 'clear')
 
 def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     """Registra una nueva venta en la lista de ventas.
@@ -360,9 +349,6 @@ def fn_registrar_venta(ventas_lst, piezas_lst, historial_lst):
     print("Stock restante:",pieza_dict["cantidad"])
     print("\nVolviendo al menu principal...")
 
-    input("\nPulse ENTER para volver al menú principal...")
-    os.system('cls' if os.name == 'nt' else 'clear')
-
 
 def fn_exportar_informe(historial_lst, archivo_informe_str):
     """Exporta los registros del historial a un archivo TXT.
@@ -402,9 +388,6 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
         x.write("FIN DEL INFORME\n")
 
     print("\nInforme exportado correctamente.")
-
-    input("\nPulse ENTER para volver al menú principal...")
-    os.system('cls' if os.name == 'nt' else 'clear')
                     
 
 def fn_menu():
@@ -474,28 +457,40 @@ def fn_menu():
                 os.system('cls' if os.name == 'nt' else 'clear')
                 fn_registrar_pieza(piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
+                input("\nPulse ENTER para volver al menú principal...")
+                os.system('cls' if os.name == 'nt' else 'clear')
 
             case 2:
                 os.system('cls' if os.name == 'nt' else 'clear')
                 fn_consultar_piezas(piezas_lst)
+                input("\nPulse ENTER para volver al menú principal...")
+                os.system('cls' if os.name == 'nt' else 'clear')
 
             case 3:
                 os.system('cls' if os.name == 'nt' else 'clear')
                 fn_buscar_pieza(piezas_lst)
+                input("\nPulse ENTER para volver al menú principal...")
+                os.system('cls' if os.name == 'nt' else 'clear')
 
             case 4:
                 os.system('cls' if os.name == 'nt' else 'clear')
                 fn_modificar_pieza(piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
+                input("\nPulse ENTER para volver al menú principal...")
+                os.system('cls' if os.name == 'nt' else 'clear')
 
             case 5:
                 os.system('cls' if os.name == 'nt' else 'clear')
                 fn_registrar_venta(ventas_lst, piezas_lst, historial_lst)
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
+                input("\nPulse ENTER para volver al menú principal...")
+                os.system('cls' if os.name == 'nt' else 'clear')
 
             case 6:
                 os.system('cls' if os.name == 'nt' else 'clear')
                 fn_exportar_informe(historial_lst, archivo_informe_str)
+                input("\nPulse ENTER para volver al menú principal...")
+                os.system('cls' if os.name == 'nt' else 'clear')
 
             case 0:
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
