@@ -158,13 +158,12 @@ def fn_consultar_piezas(piezas_lst):
     Returns:
         None
     """
-
-    #Comprueba si hya piezas en la lista. 
+    #Comprueba si hay piezas en la lista. 
     if len(piezas_lst) == 0:
         print("No hay piezas registradas.")
         return 
 
-    #Printea el diccionario. 
+    #Muestra los datos de las piezas registradas. 
     for pieza_dict in piezas_lst:
         for clave, valor in pieza_dict.items():
             print(clave + ":", valor)
