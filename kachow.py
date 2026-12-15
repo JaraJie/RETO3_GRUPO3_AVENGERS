@@ -4,7 +4,7 @@ import datetime
 import pyfiglet
 from colorama import Fore, Style, init
 from art import art
-import coolmessages
+import cowsay
 init()
 
 def fn_cargar_datos_lst(archivo_str):
@@ -425,7 +425,7 @@ def fn_menu():
 
         #Si se produce un error de valor: muestra un mensaje y repite el bucle
         except ValueError:
-            coolmessages.draw("middle_finger_cat", "Debes introducir un número, idiota.")
+            cowsay.cow("Debes introducir un número.")
             continue
 
         match opcion_int:
@@ -463,6 +463,6 @@ def fn_menu():
                 break
 
             case _:
-                coolmessages.draw("peter_griffin", "Opción no válida. ¡Jiji!")
+                cowsay.cow("Opción no válida. ¡Jiji!")
 
 fn_menu()
