@@ -189,6 +189,8 @@ def fn_consultar_piezas(piezas_lst):
         return 
 
     #Muestra los datos de las piezas registradas. 
+    print("=====Lista de piezas=====")
+    print("----------------------------------------")
     for pieza_dict in piezas_lst:
         for clave, valor in pieza_dict.items():
             print(clave, ":", valor)
