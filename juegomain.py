@@ -9,11 +9,11 @@ def fn_limpiar_pantalla():
 def fn_verdadero_falso():
     """Ejecuta el cuestionario de verdadero o falso.
 
-    10 preguntas relacionadas con la empleabilidad
+    15 preguntas relacionadas con la empleabilidad
     y permite al usuario responder verdadero (v) o falso (f).
 
     Cada respuesta correcta suma 1 punto, mientras que las
-    respuestas incorrectas no suman puntos.
+    respuestas incorrectas restan -0,5.
 
     Al finalizar, muestra la puntuación total obtenida.
     """
@@ -22,12 +22,13 @@ def fn_verdadero_falso():
     print("Lee atentamente cada enunciado.")
     print("Selecciona Verdadero (v) o Falso (f).")
     print("Por cada respuesta correcta conseguirás 1 punto.")
-    print("Las respuestas incorrectas no suman puntos.")
+    print("Las respuestas incorrectas restarán 0.5 puntos.")
     print("Al finalizar, podrás ver tu puntuación total.")
     print()
     print("¡Mucha suerte!")
 
     puntos_int = 0
+    incorrectos_int = 0
 
     ## V/F 1
     while True:
@@ -43,6 +44,7 @@ def fn_verdadero_falso():
             case "f":
                 print("Falso) Incorrecto. Esa dirección por parte del empresario es una de las características de la relación laboral.")
                 break
+                incorrectos_int += 1
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
@@ -55,6 +57,7 @@ def fn_verdadero_falso():
         match respuesta2_str:
             case "v":
                 print("Verdadero) Incorrecto. En el trabajo por cuenta ajena, los frutos del trabajo pertenecen al empresario desde que se producen.")
+                incorrectos_int += 1
                 break
             case "f":
                 print("Falso) Correcto. El trabajador presta sus servicios para otra persona, que recibe los resultados.")
@@ -72,6 +75,7 @@ def fn_verdadero_falso():
         match respuesta3_str:
             case "v":
                 print("Verdadero) Incorrecto. El documento indica que el convenio puede mejorar las condiciones del Estatuto, pero no empeorarlas.")
+                incorrectos_int += 1
                 break
             case "f":
                 print("Falso) Correcto. Debe respetar los mínimos establecidos por las normas de rango superior.")
@@ -93,6 +97,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. El documento establece ese máximo como promedio anual.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
@@ -110,6 +115,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) INCORRECTA. [Razon].Falso) Incorrecto. La regla general es disfrutarlas, no sustituirlas por un pago.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
@@ -123,6 +129,7 @@ def fn_verdadero_falso():
         match respuesta6_str:
             case "v":
                 print("Verdadero) Incorrecto. El salario en especie no puede superar el 30% del salario total.")
+                incorrectos_int += 1
                 break
             case "f":
                 print("Falso) Correcto. El salario en especie tiene un límite máximo del 30% del salario total.")
@@ -144,6 +151,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. Las deducciones sí se restan para obtener el salario neto.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
@@ -160,6 +168,7 @@ def fn_verdadero_falso():
                 puntos_int += 1
                 break
             case "f":
+                incorrectos_int += 1
                 print("Falso) Incorrecto. Esa suma sí forma parte del cálculo indicado para la base por contingencias profesionales.")
                 break
             case _:
@@ -178,6 +187,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. El documento las incluye en el apartado de deducciones.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
@@ -195,6 +205,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. El documento sí lo presenta como referencia para algunas prestaciones, beneficios y servicios.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
@@ -212,6 +223,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. El recibo justificativo es obligatorio, aunque puede usarse otro modelo acordado que detalle claramente percepciones y deducciones.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
@@ -229,6 +241,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto.  El documento atribuye al Gobierno la fijación anual del SMI. .")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
@@ -246,6 +259,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto.  Sí puede haber otras sanciones previstas, como la suspensión de empleo y sueldo, pero no quitar las vacaciones.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
@@ -263,6 +277,7 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. El documento recoge esas excepciones a su carácter voluntario.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
@@ -280,12 +295,16 @@ def fn_verdadero_falso():
                 break
             case "f":
                 print("Falso) Incorrecto. Esa función sí aparece descrita en el documento.")
+                incorrectos_int += 1
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
     print("\n===== RESULTADO FINAL =====")
-    print("Puntuación obtenida:", puntos_int)
+    print("Aciertos:", puntos_int)
+    print("Fallos:", incorrectos_int)
+    print("Puntuación Final:", puntos_int - incorrectos_int * 0.5 )
+
     
     input("\nPulse una tecla para volver al menú.")
 
@@ -741,8 +760,9 @@ def fn_tipo_test():
         print("Puntuación obtenida: 0")
         print("Revisa los temarios!!!")
     else:
-        print("Puntuación obtenida:", round(puntuacion_final_flt,2), "/15")
-        print("Puntuación sobre 10:", round(puntuacion_final_flt/15*10,2))
+        print("Aciertos:", puntos_int)
+        print("Fallos:", incorrectos_int)
+        print("Puntuación (sobre 10):", round(puntuacion_final_flt/15*10,2))
 
     input("\nPulse una tecla para volver al menú.")
 
