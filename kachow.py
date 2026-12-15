@@ -220,7 +220,7 @@ def fn_buscar_pieza(piezas_lst):
 
     #Recorre las piezas de la lista de piezas y muestra las que coinciden con el id o parte del nombre
     for pieza in piezas_lst:
-        if pieza["id_pieza"] == busqueda_str or busqueda_str in pieza["nombre_pieza"].lower():
+        if str(pieza["id_pieza"]) == busqueda_str or busqueda_str in pieza["nombre_pieza"].lower():
             encontrado_bool = True
 
             for x, y in pieza.items():
