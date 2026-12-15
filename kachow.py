@@ -84,6 +84,23 @@ def fn_buscar_pieza_porID_dict(piezas_lst, id_pieza_int):
     Returns:
         dict | None: Diccionario de la pieza encontrada o None si no existe.
     """
+    #Comprobar longitud de piezas lista.
+    if len(piezas_lst) == 0: 
+        print("No hay piezas registradas.")
+        return 
+
+    encontrado_bool=False
+
+    #Recorre piezas lista y si el ID coincide devuelve el diccionario.
+    for pieza_dict in piezas_lst:
+        if pieza_dict["id_pieza"] == id_pieza_int:
+            encontrado_bool = True
+            return pieza_dict
+        
+    #Si no encuentra el id no devuelve nada.
+    if encontrado_bool is False: 
+        print("Pieza no encontrada.")
+        return None 
 
 
 def fn_crear_registro_historial_dict(accion_str, id_pieza_int, nombre_pieza_str):
@@ -166,7 +183,16 @@ def fn_consultar_piezas(piezas_lst):
     Returns:
         None
     """
-    print("WIP")
+    #Comprueba si hay piezas en la lista. 
+    if len(piezas_lst) == 0:
+        print("No hay piezas registradas.")
+        return 
+
+    #Muestra los datos de las piezas registradas. 
+    for pieza_dict in piezas_lst:
+        for clave, valor in pieza_dict.items():
+            print(clave, ":", valor)
+        print("----------------------------------------")
 
     input("\nPulse ENTER para volver al menú principal...")
     os.system('cls' if os.name == 'nt' else 'clear')
@@ -181,7 +207,27 @@ def fn_buscar_pieza(piezas_lst):
     Returns:
         None
     """
-    print("WIP")
+    if len(piezas_lst) == 0:
+        print("\nNo hay piezas disponibles.")
+        print("Volviendo al menú principal...")
+        return
+
+    busqueda_str = input("Introduce el ID de la pieza o parte de su nombre: ").strip().lower()
+
+    encontrado_bool = False
+
+    #Recorre las piezas de la lista de piezas y muestra las que coinciden con el id o parte del nombre
+    for pieza in piezas_lst:
+        if pieza["id_pieza"] == busqueda_str or busqueda_str in pieza["nombre_pieza"].lower():
+            encontrado_bool = True
+
+            for x, y in pieza.items():
+                print(x, ":", y)
+            print("----------------------------------------")
+
+    #Si no muestra un mensaje
+    if encontrado_bool is False:
+        print("\nPieza no encontrada.")
 
     input("\nPulse ENTER para volver al menú principal...")
     os.system('cls' if os.name == 'nt' else 'clear')
