@@ -5,6 +5,7 @@ import pyfiglet
 from colorama import Fore, Style, init
 from art import art
 import cowsay
+from openpyxl import Workbook
 init()
 
 def fn_cargar_datos_lst(archivo_str):
@@ -420,6 +421,51 @@ def fn_exportar_informe(historial_lst, archivo_informe_str):
         x.write("FIN DEL INFORME\n")
 
     print("\nInforme exportado correctamente.")
+
+def fn_exportar_excel(piezas_lst, excel_str):
+    """
+    Exporta las piezas registradas a un archivo Excel.
+
+    Args:
+        piezas_lst (list): Lista de piezas registradas.
+        archivo_excel_str (str): Ruta del archivo Excel.
+
+    Returns:
+        None
+    """
+
+    if len(piezas_lst) == 0:
+        print("No hay piezas en el inventario.")
+        return
+
+    #Creamos un libro de excel vacio y lo guardamos en una variable
+    libro = Workbook()
+
+    #Cogemos la primera hoja que se ha creado en el excel para trabajar en ella
+    hoja = libro.active
+    hoja.title = "Piezas Inventario"
+    #Creamos el encabezado del excel
+    hoja.append(["ID", "Nombre", "Precio Unidad (€)", "Existencias"])
+    #Recorremos todas las piezas y las vamos añadiendo en cada fila
+    for pieza_dict in piezas_lst:
+        hoja.append([pieza_dict["id_pieza"], pieza_dict["nombre_pieza"], pieza_dict["precio_unidad"], pieza_dict["cantidad"]])
+
+    #Para poner mas bonito el excel y darle mas espacio a cada columna
+    hoja.column_dimensions["A"].width = 10
+    hoja.column_dimensions["B"].width = 30
+    hoja.column_dimensions["C"].width = 22
+    hoja.column_dimensions["D"].width = 15
+    
+    try:
+        print("Exportando excel...")
+        libro.save(excel_str)
+        print("Excel exportado correctamente!")
+    except:
+        print("Ha ocurrido un error, no se ha podido generar el excel.")
+    finally:
+        input("\nPulse ENTER para volver al menú principal...")
+        os.system('cls' if os.name == 'nt' else 'clear')
+    return
                     
 
 def fn_menu():
@@ -470,6 +516,7 @@ def fn_menu():
         print("4. Modificar una pieza")
         print("5. Registrar una venta")
         print("6. Exportar informe")
+        print("7. Exportar excell")
         print("0. Salir")
         print()
 
@@ -523,6 +570,10 @@ def fn_menu():
                 fn_exportar_informe(historial_lst, archivo_informe_str)
                 input("\nPulse ENTER para volver al menú principal...")
                 os.system('cls' if os.name == 'nt' else 'clear')
+
+            case 7:
+                os.system('cls' if os.name == 'nt' else 'clear')
+                fn_exportar_excel(piezas_lst, "inventario.xlsx")
 
             case 0:
                 fn_guardar_datos(historial_lst, piezas_lst, ventas_lst, archivo_historial_str, archivo_piezas_str, archivo_ventas_str)
