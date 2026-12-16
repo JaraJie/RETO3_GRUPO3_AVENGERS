@@ -17,6 +17,7 @@ def fn_verdadero_falso():
 
     Al finalizar, muestra la puntuación total obtenida.
     """
+    fn_limpiar_pantalla()
     print("\n===== VERDADERO O FALSO =====\n")
     print("INSTRUCCIONES:")
     print("Lee atentamente cada enunciado.")
@@ -48,6 +49,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 2
     while True:
         print("\n2. En el trabajo por cuenta ajena, los resultados del trabajo pertenecen al trabajador que los realiza.")
@@ -66,6 +69,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 3
     while True:
         print("\n3. Un convenio colectivo puede empeorar los mínimos que establece el Estatuto de los Trabajadores")
@@ -84,6 +89,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 4
     while True:
         print("\n4. La jornada ordinaria máxima es de 40 horas semanales de promedio en cómputo anual.")
@@ -102,6 +109,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 5
     while True:
         print("\n5. Las vacaciones anuales mínimas son de 30 días naturales y, por regla general, no se pueden cambiar por dinero.")
@@ -120,6 +129,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 6
     while True:
         print("\n¿6. El salario en especie puede superar el 30% del salario total?")
@@ -137,7 +148,9 @@ def fn_verdadero_falso():
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
-    
+
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 7
     while True:
         print("\n7. El salario neto se obtiene restando las deducciones al total devengado o salario bruto")
@@ -156,6 +169,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 8
     while True:
         print("\n8. La base de cotización por contingencias profesionales se calcula sumando las horas extraordinarias a la base por contingencias comunes")
@@ -174,6 +189,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 9
     while True:
         print("\n9. La aportación del trabajador a la Seguridad Social se descuenta en la nómina")
@@ -192,6 +209,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 10
     while True:
         print("\n10. El IPREM se utiliza como índice de referencia para determinar algunas prestaciones, beneficios o servicios públicos")
@@ -210,6 +229,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 11
     while True:
         print("\n11.La empresa debe entregar un recibo individual que justifique el pago del salario")
@@ -227,7 +248,9 @@ def fn_verdadero_falso():
                 break
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
-
+    
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
      ## V/F 12
     while True:
         print("\n12.El salario mínimo interprofesional lo fija anualmente el Gobierno")
@@ -246,6 +269,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
      ## V/F 13
     while True:
         print("\n13.El empresario puede sancionar a un trabajador quitándole las vacaciones")
@@ -264,6 +289,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 14
     while True:
         print("\n14.Las horas extraordinarias son siempre obligatorias para el trabajador.")
@@ -282,6 +309,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).") 
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     ## V/F 15
     while True:
         print("\n15.El IPREM se usa como referencia para algunas prestaciones, beneficios o servicios públicos")
@@ -300,6 +329,8 @@ def fn_verdadero_falso():
             case _:
                 print("Opción no válida. Introduce Verdadero (v) o Falso (f).")
 
+    input("\nPulsa Enter para continuar")
+    fn_limpiar_pantalla()
     puntuacion_final_flt = puntos_int - incorrectos_int * 0.5
     print("\n===== RESULTADO FINAL =====")
 
@@ -310,10 +341,12 @@ def fn_verdadero_falso():
         return
     print("Aciertos:", puntos_int)
     print("Fallos:", incorrectos_int)
-    print("Puntuación Final:",  puntuacion_final_flt)
+    print("Puntuación Final:",  puntuacion_final_flt,"/ 15")
 
     
     input("\nPulse una tecla para volver al menú.")
+    fn_limpiar_pantalla()
+    return
 
 
 def fn_tipo_test():
